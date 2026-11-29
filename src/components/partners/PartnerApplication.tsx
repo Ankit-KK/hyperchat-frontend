@@ -36,10 +36,19 @@ export default function PartnerApplication() {
     <label htmlFor={`partner-${name}`}>{labels[name]}{name !== "website" && <span aria-hidden="true"> *</span>}</label>
     {name === "type" ? <select id={`partner-${name}`} name={name} required defaultValue="" aria-invalid={!!errors[name]} aria-describedby={errors[name] ? `partner-${name}-error` : undefined}><option value="" disabled>Select type</option>{["Creator agency", "Esports organization", "Talent manager", "Creator network", "Other organization"].map(value => <option key={value}>{value}</option>)}</select>
       : name === "description" ? <textarea id={`partner-${name}`} name={name} rows={4} required maxLength={2000} aria-invalid={!!errors[name]} aria-describedby={errors[name] ? `partner-${name}-error` : undefined} />
-      : <input id={`partner-${name}`} name={name} type={type} autoComplete={autoComplete} required={name !== "website"} maxLength={limits[name]} min={type === "number" ? 0 : undefined} max={type === "number" ? 1000000 : undefined} step={type === "number" ? 1 : undefined} aria-invalid={!!errors[name]} aria-describedby={errors[name] ? `partner-${name}-error` : undefined} />}
+      : <input id={`partner-${name}`} name={name} type={type} autoComplete={autoComplete} required={name !== "website"} maxLength={limits[name]} placeholder={type === "url" ? "https://" : undefined} min={type === "number" ? 0 : undefined} max={type === "number" ? 1000000 : undefined} step={type === "number" ? 1 : undefined} aria-invalid={!!errors[name]} aria-describedby={errors[name] ? `partner-${name}-error` : undefined} />}
     {errors[name] && <p className="partner-field-error" id={`partner-${name}-error`}>{errors[name]}</p>}
   </div>;
-  return <form className="partner-form" ref={form} onSubmit={check} noValidate aria-labelledby="partner-application-title" onChange={() => { if (notice) setNotice(""); }}>
+  return <form className="partner-form" ref={form} onSubmit={check} noValidate aria-labelledby="partner-application-title" onChange={event => {
+    if (notice) setNotice("");
+    const target = event.target;
+    const name = target instanceof HTMLInputElement || target instanceof HTMLSelectElement || target instanceof HTMLTextAreaElement ? target.name as Field : undefined;
+    // Recheck only a field already flagged; don't leave corrected inputs red.
+    if (name && errors[name]) {
+      const next = validatePartnerApplication(new FormData(event.currentTarget));
+      setErrors(previous => { const result = { ...previous }; if (next[name]) result[name] = next[name]; else delete result[name]; return result; });
+    }
+  }}>
     <div className="partner-form-notice"><LockKeyhole size={18} aria-hidden="true" /><p><strong>Applications are not open yet.</strong> Explore the form and check your details locally. Nothing is sent or saved by HyperChat.</p></div>
     <p className="partner-form-help">Fields marked * will be required when applications open.</p>
     <fieldset><legend>Your organization</legend><div className="partner-fields">{field("organization", "text", "organization")}{field("type")}{field("country", "text", "country-name")}{field("creators", "number")}{field("website", "url", "url")}{field("social", "url")}{field("description")}</div></fieldset>

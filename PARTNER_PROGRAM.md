@@ -121,3 +121,15 @@ The optional tablet placeholder truncation was addressed by shortening it to
 was checked against the source by the implementing agent after the separate
 documentation reviewer was unavailable. This page extends the existing visual
 system; no global tokens, fonts or design conventions were replaced.
+
+## Finishing pass — 29 November 2026
+
+Refined hero spacing/type, network node contrast and agency/hub distinction,
+process-card readability, FAQ hover/focus treatment and form field states. Added
+section shortcuts with header-safe anchor offsets; the long application/FAQ
+introductions stay visible on wide screens. Tablet form columns now have more
+space; mobile controls retain readable type and touch targets. Corrected fields
+clear their errors immediately, without prematurely validating untouched fields.
+Original content, palette, backend boundaries and disabled submission remain.
+Validation: production build and 15 partner-page tests across desktop/tablet/mobile,
+including section navigation, accessibility, local form checking and motion states.

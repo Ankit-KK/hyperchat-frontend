@@ -51,6 +51,7 @@ test("application validates locally and never sends, saves or claims an applicat
   await page.getByRole("button", { name: "Check details locally" }).click();
   await expect(page.locator("#partner-social-error")).toContainText("http:// or https://");
   await page.locator('[name="social"]').fill("https://example.org/agency");
+  await expect(page.locator("#partner-social-error")).toHaveCount(0);
   await page.getByRole("button", { name: "Check details locally" }).click();
   await expect(page.locator(".partner-form-status")).toContainText("nothing has been submitted or saved");
   expect(writes).toEqual([]);
@@ -78,4 +79,18 @@ test("partner count renders only verified valid data", () => {
   expect(renderToStaticMarkup(createElement(PartnerEcosystem))).toBe("");
   expect(renderToStaticMarkup(createElement(PartnerEcosystem, { data: { activeApprovedAgencies: -1, verifiedAt: "bad" } }))).toBe("");
   expect(renderToStaticMarkup(createElement(PartnerEcosystem, { data: { activeApprovedAgencies: 0, verifiedAt: "2026-11-29" } }))).toContain("approved, active partner agencies");
+});
+
+
+test("section navigation reaches the matching heading without header occlusion", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/partner-program");
+  const sections = page.getByRole("navigation", { name: "Partner page sections" });
+  for (const [label, id] of [["How it works", "partner-how"], ["Commission", "partner-commission"], ["FAQs", "partner-faq"], ["Application", "partner-application"]]) {
+    await sections.getByRole("link", { name: label, exact: true }).click();
+    await expect(page).toHaveURL(new RegExp("#" + id + "$"));
+    const heading = await page.locator("#" + id + " h2").boundingBox();
+    const header = await page.locator(".header").boundingBox();
+    expect(heading!.y).toBeGreaterThanOrEqual(header!.y + header!.height);
+  }
 });

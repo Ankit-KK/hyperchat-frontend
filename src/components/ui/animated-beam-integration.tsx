@@ -56,6 +56,6 @@ export default function PartnerNetwork() {
       <AnimatedBeam containerRef={container} fromRef={agency} toRef={hub} active={active} />
       {[creator1, creator2, creator3].map((ref, index) => <AnimatedBeam key={index} containerRef={container} fromRef={hub} toRef={ref} curvature={(1 - index) * 32} active={active} delay={1 + index * .3} />)}
     </div>
-    <figcaption><span>One connection. More possibilities.<small>Illustrative network · every creator is reviewed.</small></span><button type="button" disabled={!!reduced} onClick={() => setPaused(value => !value)} aria-label={paused ? "Play network animation" : "Pause network animation"}>{paused || reduced ? <Play size={15} /> : <Pause size={15} />}</button></figcaption>
+    <figcaption><span>One connection. More possibilities.<small>Illustrative network · every creator is reviewed.</small></span><button type="button" aria-pressed={paused} title={reduced ? "Animation is off for your reduced-motion preference" : paused ? "Play animation" : "Pause animation"} disabled={!!reduced} onClick={() => setPaused(value => !value)} aria-label={paused ? "Play network animation" : "Pause network animation"}>{paused || reduced ? <Play size={15} /> : <Pause size={15} />}</button></figcaption>
   </figure>;
 }
