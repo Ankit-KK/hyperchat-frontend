@@ -250,6 +250,7 @@ const groups = [
     title: "Get in touch",
     links: [
       ["Company", "/company"],
+      ["Partner program", "/partner-program"],
       ["Support", "/support"],
       ["Email the team", `mailto:${EMAIL}`],
     ],

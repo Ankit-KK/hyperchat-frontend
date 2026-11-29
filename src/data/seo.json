@@ -48,6 +48,11 @@
     "/whats-new": {
       "title": "What’s New at HyperChat — Website Updates",
       "description": "Follow improvements, additions and fixes to the HyperChat website and interactive previews. See what has changed and explore the latest updates."
+    },
+    "/partner-program": {
+      "title": "HyperChat Partner Program | Grow Your Creator Network",
+      "description": "Explore the HyperChat Partner Program for agencies, esports organizations, talent managers and creator networks. Preview partnership benefits and the application.",
+      "noindex": true
     }
   },
   "notFound": {

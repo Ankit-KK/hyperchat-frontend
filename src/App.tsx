@@ -13,6 +13,7 @@ const DemoSignupPage = lazy(() => import("./pages/DemoSignupPage"));
 const HomePage = lazy(() => import("./pages/HomePage"));
 const FeaturesPage = lazy(() => import("./pages/FeaturesPage"));
 const CreatorsPage = lazy(() => import("./pages/CreatorsPage"));
+const PartnerProgramPage = lazy(() => import("./pages/PartnerProgramPage"));
 const CompanyPage = lazy(() => import("./pages/CompanyPage"));
 const WhatsNewPage = lazy(() => import("./pages/WhatsNewPage"));
 const SupportPage = lazy(() => import("./pages/SupportPage"));
@@ -30,7 +31,7 @@ export default function App() {
   const [intro, setIntro] = useState(() => path === "/" && !matchMedia("(prefers-reduced-motion: reduce)").matches);
   useEffect(() => { updatePageSeo(path); }, [path]);
   const page =
-    path === "/demo-signup" ? (<DemoSignupPage />) : path === "/" ? (
+    path === "/partner-program" ? (<PartnerProgramPage />) : path === "/demo-signup" ? (<DemoSignupPage />) : path === "/" ? (
       <HomePage />
     ) : path === "/features" ? (
       <FeaturesPage />

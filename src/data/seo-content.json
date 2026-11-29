@@ -112,5 +112,28 @@
         "label": "Explore the interactive previews"
       }
     ]
+  },
+  "/partner-program": {
+    "heading": "Grow your creators. Grow with HyperChat.",
+    "sections": [
+      {
+        "heading": "Partner Program preview",
+        "text": "For creator agencies, esports organizations, talent managers and creator networks. Applications are not open yet. HyperChat will manually review every partner and invited creator."
+      },
+      {
+        "heading": "Partnerships with transparent terms",
+        "text": "Only new creators may join through partner invitations. Individually agreed commissions come from HyperChat’s existing platform share; the creator’s total platform deduction never exceeds 11%. Payments require eligible balances, service invoices, verification and manual approval."
+      },
+      {
+        "heading": "Planned capabilities",
+        "text": "Partner dashboards, invitation management and earnings tracking are planned, not live. International agencies may apply when applications open; payment availability is enabled country by country."
+      },
+      {
+        "heading": "Application preview",
+        "text": "The form checks details locally and sends nothing. Submission is unavailable until the application service and Partner Program terms are approved.",
+        "href": "/partner-program#partner-application",
+        "label": "Explore the application preview"
+      }
+    ]
   }
 }
