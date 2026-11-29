@@ -193,3 +193,10 @@
 }
 @media(prefers-reduced-motion:reduce) { .partner-page * { scroll-behavior: auto; } .partner-faq-symbol,.partner-page .partner-text-link svg,.partner-page .partner-field :is(input,select,textarea),.partner-faq summary,.partner-hero-foot nav a { transition: none; }
   .partner-text-link:hover svg,.partner-network button:active:not(:disabled) { transform: none; } }
+
+/* Sequential agency → HyperChat → creator story. Highlights do not move endpoints. */
+.partner-network-node { transition: background-color .22s ease, border-color .22s ease, color .22s ease; }
+.partner-network-stage [data-highlighted=true] > .partner-network-node { border-color: var(--copper); background-color: #654021; color: var(--ivory); }
+.partner-network-stage .partner-network-hub[data-highlighted=true] > .partner-network-node { background-color: var(--sand); outline: 2px solid var(--copper); outline-offset: 5px; }
+.partner-network-stage [data-highlighted=true] > span { color: var(--ivory); }
+@media(prefers-reduced-motion:reduce) { .partner-network-node { transition: none; } }

@@ -63,11 +63,11 @@ test("network animation pauses and restores safely", async ({ page }) => {
   await page.goto("/partner-program");
   const network = page.locator(".partner-network");
   await network.scrollIntoViewIfNeeded();
-  await expect(network.locator("path[stroke-dasharray]")).toHaveCount(4);
+  await expect(network.locator("path[stroke-dasharray]")).toHaveCount(1);
   await page.getByRole("button", { name: "Pause network animation" }).click();
   await expect(network.locator("path[stroke-dasharray]")).toHaveCount(0);
   await page.getByRole("button", { name: "Play network animation" }).click();
-  await expect(network.locator("path[stroke-dasharray]")).toHaveCount(4);
+  await expect(network.locator("path[stroke-dasharray]")).toHaveCount(1);
   await page.locator(".partner-application").scrollIntoViewIfNeeded();
   await expect(network.locator("path[stroke-dasharray]")).toHaveCount(0);
   await page.emulateMedia({ reducedMotion: "reduce" });
@@ -93,4 +93,37 @@ test("section navigation reaches the matching heading without header occlusion",
     const header = await page.locator(".header").boundingBox();
     expect(heading!.y).toBeGreaterThanOrEqual(header!.y + header!.height);
   }
+});
+
+test("network tells the agency-to-creators story in order", async ({ page }, info) => {
+  await page.goto("/partner-program");
+  const network = page.locator(".partner-network");
+  await network.scrollIntoViewIfNeeded();
+  await page.getByRole("button", { name: "Pause network animation" }).click();
+  await page.clock.install();
+  await page.getByRole("button", { name: "Play network animation" }).click();
+  await expect(network).toHaveAttribute("data-phase", "agency");
+  await expect(network.locator("[data-highlighted=true]")).toHaveCount(1);
+  await page.clock.runFor(650);
+  await expect(network).toHaveAttribute("data-phase", "to-hub");
+  await expect(network.locator("path[stroke-dasharray]")).toHaveCount(1);
+  await page.clock.runFor(1050);
+  await expect(network).toHaveAttribute("data-phase", "hub");
+  await expect(network.locator(".partner-network-hub")).toHaveAttribute("data-highlighted", "true");
+  await expect(network.locator(".partner-network-creator[data-highlighted=true]")).toHaveCount(0);
+  await page.clock.runFor(550 + 1050);
+  await expect(network).toHaveAttribute("data-phase", "creator-1");
+  await expect(network.locator(".partner-network-creator[data-highlighted=true]")).toHaveCount(1);
+  await page.clock.runFor(300 + 1050);
+  await expect(network.locator(".partner-network-creator[data-highlighted=true]")).toHaveCount(2);
+  await page.clock.runFor(300 + 1050);
+  await expect(network).toHaveAttribute("data-phase", "connected");
+  await expect(network.locator(".partner-network-creator[data-highlighted=true]")).toHaveCount(3);
+  await network.screenshot({ path: `test-results/partner-network-connected-${info.project.name}.png`, animations: "disabled" });
+  await page.clock.runFor(1800);
+  await expect(network).toHaveAttribute("data-phase", "agency");
+  await page.getByRole("button", { name: "Pause network animation" }).click();
+  await page.clock.runFor(10000);
+  await expect(network).toHaveAttribute("data-phase", "idle");
+  await expect(network.locator("[data-highlighted=true]")).toHaveCount(0);
 });

@@ -133,3 +133,12 @@ clear their errors immediately, without prematurely validating untouched fields.
 Original content, palette, backend boundaries and disabled submission remain.
 Validation: production build and 15 partner-page tests across desktop/tablet/mobile,
 including section navigation, accessibility, local form checking and motion states.
+
+## Hero network sequence
+
+The hero now highlights the agency, sends one copper pulse to HyperChat, then
+connects the three illustrated creators in sequence. Completed connections hold
+briefly before replay. A single cleaned-up timer coordinates node highlights
+and pulses. Pausing, leaving the viewport, hiding the tab or enabling reduced
+motion stops the sequence; resuming starts again at the agency. The graphic
+remains explicitly illustrative, not a live affiliation or approval status.
