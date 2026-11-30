@@ -41,3 +41,39 @@ test("unavailable WebGL leaves existing footer usable", async ({ page }) => {
   await expect(page.locator(".footer-critters")).toContainText("couldn’t load on this browser");
   await expect(page.getByRole("contentinfo").getByRole("link", { name: "ankit@hyperchat.space", exact: true })).toBeVisible();
 });
+
+test("mobile footer stops drawing at rest and wakes for interaction", async ({ page }, info) => {
+  test.skip(info.project.name !== "mobile", "Mobile-specific rendering policy");
+  await page.addInitScript(() => {
+    let draws = 0;
+    Object.defineProperty(window, "footerDraws", { get: () => draws });
+    const original = WebGL2RenderingContext.prototype.drawElementsInstanced;
+    WebGL2RenderingContext.prototype.drawElementsInstanced = function (...args) {
+      if ((this.canvas as HTMLCanvasElement).closest(".footer-critters-stage")) draws++;
+      return original.apply(this, args);
+    };
+  });
+  const count = () => page.evaluate(() => (window as unknown as { footerDraws: number }).footerDraws);
+  await page.goto("/support");
+  await page.locator(".footer-critters").scrollIntoViewIfNeeded();
+  await expect.poll(count).toBeGreaterThan(0);
+  await page.waitForTimeout(700);
+  const resting = await count();
+  await page.waitForTimeout(700);
+  expect(await count()).toBe(resting);
+  await page.locator(".footer-critters").screenshot({ path: "test-results/footer-mobile-resting.png" });
+  const buttons = page.getByRole("group", { name: "Footer character controls" }).getByRole("button");
+  const boxes = await buttons.evaluateAll(nodes => nodes.map(node => { const r = node.getBoundingClientRect(); return { x: r.x, y: r.y, h: r.height }; }));
+  expect(boxes[0].y).toBe(boxes[1].y);
+  expect(boxes[2].y).toBe(boxes[3].y);
+  expect(boxes[2].y).toBeGreaterThan(boxes[0].y);
+  expect(boxes.every(box => box.h >= 44)).toBe(true);
+  await page.getByRole("button", { name: "Make them hop" }).click();
+  await expect.poll(count).toBeGreaterThan(resting + 6);
+  await page.getByRole("button", { name: "Pause motion" }).click();
+  await expect(page.getByRole("button", { name: "Resume motion" })).toBeEnabled();
+  await page.waitForTimeout(500);
+  const paused = await count();
+  await page.waitForTimeout(600);
+  expect(await count()).toBe(paused);
+});

@@ -11,8 +11,10 @@
 .footer-critters-scene.fcf-over .footer-critters-stage { cursor: grab; }
 .footer-critters-scene.fcf-grab .footer-critters-stage { cursor: grabbing; }
 @media(max-width:600px) {
-  .footer-critters { min-height: 300px; }
-  .footer-critters-stage { height: 180px; }
-  .footer-critters-controls { display: block; }
-  .footer-critters-controls > div { gap: 0 18px; }
+  .footer-critters { min-height: 268px; }
+  .footer-critters-stage { height: 140px; }
+  .footer-critters-controls { display: block; padding: 8px 0 12px; }
+  .footer-critters-controls > p { font-size: 12px; max-width: 34ch; margin-bottom: 12px; }
+  .footer-critters-controls > div { display: grid; grid-template-columns: 1fr 1fr; gap: 0 20px; }
+  .footer-critters-controls button { text-align: left; min-height: 44px; font-size: 12px; }
 }

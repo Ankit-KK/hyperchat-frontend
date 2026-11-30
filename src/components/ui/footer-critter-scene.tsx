@@ -39,7 +39,7 @@ export type Hand = { x: number; y: number }
 
 /** Creature unit size in px for a stage width: one creature is ~1.36 units across. Phones get a smaller unit so all six fit side by side instead of stacking into the haze. */
 export function unitFor(w: number) {
-  return Math.max(40, Math.min(110, w < 640 ? w / 8.8 : w / 9.4))
+  return Math.max(24, Math.min(110, w < 640 ? w / 10.8 : w / 9.4))
 }
 
 /** Floor line, px above the stage bottom */
@@ -379,10 +379,12 @@ export default function FooterCritterScene() {
     cam.position.z = 1000
     const world: World = { w: 1, h: 1, floor: 10, gravity, bounce }
     let unit = 100
+    let compact = false
 
     const place = () => {
       world.w = Math.max(1, stage.clientWidth)
       world.h = Math.max(1, stage.clientHeight)
+      compact = world.w < 640 || matchMedia("(pointer: coarse)").matches
       gl.setSize(world.w, world.h, false)
       cam.right = world.w
       cam.top = world.h
@@ -538,13 +540,13 @@ export default function FooterCritterScene() {
       o.stop(t + dur + 0.02)
     }
     const timers: number[] = []
-    const later = (ms: number, fn: () => void) => { timers.push(window.setTimeout(fn, ms)) }
+    const later = (ms: number, fn: () => void) => { timers.push(window.setTimeout(() => { fn(); requestPaint() }, ms)) }
 
     // ---- dropping in ----
-    const drop = () => {
+    const drop = (animate = true) => {
       timers.forEach(clearTimeout)
       timers.length = 0
-      if (reduced) {
+      if (reduced || !animate) {
         restInRow(bodies, world)
         requestPaint()
         live.current.onDrop?.()
@@ -579,7 +581,7 @@ export default function FooterCritterScene() {
       r.sq = r.sqV = 0
     }
     const leaving = bodies.map(() => 0)
-    dropRef.current = () => { wake(); drop() }
+    dropRef.current = () => { wake(); drop(); requestPaint() }
     hopRef.current = () => {
       if (reduced) return
       wake()
@@ -591,6 +593,7 @@ export default function FooterCritterScene() {
         b.onFloor = false
       })
       blip(220, 520, 0.12, 0.3)
+      requestPaint()
     }
     let dropped = false
     const watch = () => {
@@ -598,7 +601,7 @@ export default function FooterCritterScene() {
       const r = root.getBoundingClientRect()
       if (bendFor(r.top, r.height, window.innerHeight) <= 0.015 || r.bottom <= window.innerHeight + 2) {
         dropped = true
-        later(curve && !reduced ? 260 : 0, drop)
+        later(curve && !reduced ? 260 : 0, () => drop(!compact))
       }
     }
     window.addEventListener("scroll", watch, { passive: true })
@@ -668,6 +671,7 @@ export default function FooterCritterScene() {
       hx = p.x
       hy = p.y
       root.classList.add("fcf-grab")
+      requestPaint()
       window.addEventListener("pointermove", dragMove)
       window.addEventListener("pointerup", release)
       window.addEventListener("pointercancel", release)
@@ -684,7 +688,8 @@ export default function FooterCritterScene() {
         b.x = Math.min(world.w - b.wall, Math.max(b.wall, b.x))
         if (b.live && b.y - b.r < world.floor) b.y = world.floor + b.r
       })
-      if (reduced && dropped) { restInRow(bodies, world); requestPaint() }
+      if ((reduced || compact) && dropped && held < 0) restInRow(bodies, world)
+      requestPaint()
     })
     ro.observe(stage)
     ro.observe(root)
@@ -705,9 +710,9 @@ export default function FooterCritterScene() {
       }
       // Do not render at 120/144 Hz just because the screen can. Quiet fur
       // runs at 30 fps; dragging and falling retain up to 60 fps.
-      const active = held >= 0 || now - lastMove < 180 || bodies.some(b =>
-        b.live && (!b.onFloor || Math.abs(b.vx) > 8 || Math.abs(b.vy) > 8))
-      const interval = 1000 / (active ? 60 : 30)
+      const active = held >= 0 || (!compact && now - lastMove < 180) || bodies.some(b =>
+        b.live && (!b.onFloor || Math.abs(b.vx) > 2 || Math.abs(b.vy) > 2 || Math.abs(b.va) > .08))
+      const interval = 1000 / (active && !compact ? 60 : 30)
       if (!reduced && now - last < interval - 1) {
         raf = requestAnimationFrame(frame)
         return
@@ -821,7 +826,9 @@ export default function FooterCritterScene() {
         if (b) { b.vy = 650 + Math.random() * 300; b.va += (Math.random() - 0.5) * 5 }
       }
       gl.render(scene, cam)
-      if (!reduced) raf = requestAnimationFrame(frame)
+      // On phones, preserve the full-quality canvas once physics has settled.
+      // Buttons, dragging, resize and re-entry request the next frame explicitly.
+      if (!reduced && (!compact || active)) raf = requestAnimationFrame(frame)
     }
     const requestPaint = () => {
       if (onScreen && !document.hidden && !raf) { last = performance.now(); raf = requestAnimationFrame(frame) }
