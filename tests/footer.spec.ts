@@ -122,3 +122,29 @@ test('repeated pin activation restarts the tear without ignoring input', async (
   await expect(art).toHaveAttribute('data-animating', 'false');
   await expect(pin).not.toHaveAttribute('aria-disabled', 'true');
 });
+
+test('pin has clear space above the tear at rest and during its lift', async ({ page }, info) => {
+  await page.goto('/support');
+  const art = page.locator('.tear-footer-art');
+  await art.scrollIntoViewIfNeeded();
+  await expect(art).toHaveAttribute('data-animating', 'false');
+  const pin = page.getByRole('button', { name: 'Re-pin: tear a new edge' });
+  const checkClearance = async () => {
+    const clear = await pin.evaluate(button => {
+      const svg = button.querySelector('svg')!;
+      const bounds = svg.getBoundingClientRect();
+      const frame = button.closest('.tear-footer-art-frame')!.getBoundingClientRect();
+      // The top of the pin must remain inside its reserved region, and its
+      // head must be hit-testable rather than clipped behind another panel.
+      const point = new DOMPoint(50, 24).matrixTransform(svg.getScreenCTM()!);
+      return bounds.top >= frame.top && button.contains(document.elementFromPoint(point.x, point.y));
+    });
+    expect(clear).toBe(true);
+  };
+  await checkClearance();
+  await pin.click();
+  await page.waitForTimeout(220);
+  await checkClearance();
+  await expect(art).toHaveAttribute('data-animating', 'false');
+  await page.locator('.tear-footer-art-frame').screenshot({ path: `test-results/pin-clearance-${info.project.name}.png` });
+});

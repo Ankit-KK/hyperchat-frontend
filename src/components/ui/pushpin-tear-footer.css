@@ -17,7 +17,9 @@
 .tear-footer-grid li a { font-size: 13px; line-height: 1.6; }
 .tear-footer a:hover { text-decoration: underline; text-underline-offset: 5px; }
 .tear-footer :focus-visible { outline: 2px solid var(--copper); outline-offset: 5px; }
-.tear-footer-art { position: relative; height: clamp(190px, 20vw, 260px); overflow: hidden; }
+/* Reserve room for the pin head and its lift above the tear on narrow screens. */
+.tear-footer-art-frame { padding-top: 40px; background: var(--charcoal); }
+.tear-footer-art { position: relative; height: clamp(190px, 20vw, 260px); overflow: visible; background: var(--ivory); }
 .tear-footer-art > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 .tear-footer-pin { position: absolute; left: 50%; top: calc(var(--pin-y, 43%) - 94px); transform: translateX(-50%) rotate(-12deg); transform-origin: 50% 96%; width: 76px; height: 100px; z-index: 1; background: none; border: 0; padding: 0; color: var(--copper); touch-action: manipulation; }
 .tear-footer-pin svg { width: 100%; height: 100%; filter: drop-shadow(-5px 4px 3px #221f1c33); transition: transform .2s ease; transform-origin: 50% 96%; }

@@ -444,6 +444,7 @@ export default function PushpinTearFooter() {
         </div>
       </div>
       <FooterCritters />
+      <div className="tear-footer-art-frame">
       <div ref={art} className="tear-footer-art" data-animating={busy}>
         <svg
           viewBox={`0 0 ${WIDTH} ${HEIGHT}`}
@@ -515,6 +516,7 @@ export default function PushpinTearFooter() {
         <span className="tear-footer-pin-hint">
           A SMALL INTERACTION. TRY THE PIN.
         </span>
+      </div>
       </div>
       <div className="tear-footer-bottom">
         <span>© {new Date().getFullYear()} HyperChat</span>
