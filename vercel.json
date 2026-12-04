@@ -45,5 +45,10 @@
       "destination": "/support",
       "permanent": true
     }
-  ]
+  ],
+  "git": {
+    "deploymentEnabled": {
+      "prototype/donation-experience": false
+    }
+  }
 }

@@ -1,0 +1,11 @@
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import { Check, Play, Search, Square } from 'lucide-react';
+import { sounds } from '@/lib/config';
+export default function SoundPicker({ selected, select }: {selected:string|null;select:(id:string)=>void}) {
+ const [query,setQuery]=useState('');const [category,setCategory]=useState('All');const [playing,setPlaying]=useState<string|null>(null);const [error,setError]=useState('');const audio=useRef<HTMLAudioElement|null>(null);
+ useEffect(()=>()=>{audio.current?.pause();audio.current=null;},[]);
+ const play=async(id:string,file:string)=>{audio.current?.pause();if(playing===id){audio.current=null;setPlaying(null);return;}setError('');const a=new Audio(file);audio.current=a;a.onended=()=>{if(audio.current===a)setPlaying(null);};try{await a.play();if(audio.current===a)setPlaying(id);}catch{if(audio.current===a){setError('Audio could not play. Try again.');setPlaying(null);}}};
+ const filtered=sounds.filter(s=>(category==='All'||s.category===category)&&s.title.toLowerCase().includes(query.toLowerCase()));
+ return <><label className="search"><Search size={18}/><input aria-label="Search sounds" placeholder="Find your sound…" value={query} onChange={e=>setQuery(e.target.value)}/></label><div className="filter-tabs">{['All','Creator','Platform'].map(c=><button key={c} aria-pressed={category===c} onClick={()=>setCategory(c)}>{c}</button>)}</div><div className="sound-list">{filtered.map(s=><div className={`sound-row ${selected===s.id?'selected':''}`} key={s.id}><img src={s.art} alt="" width={54} height={54}/><div className="sound-copy"><strong>{s.title}</strong><span>{s.category} · {s.duration}</span></div><button className="icon-button" aria-label={`${playing===s.id?'Stop':'Preview'} ${s.title}`} onClick={()=>void play(s.id,s.file)}>{playing===s.id?<Square size={17}/>:<Play size={17}/>}</button><button className="sound-select" aria-label={`Select ${s.title}`} aria-pressed={selected===s.id} onClick={()=>select(s.id)}>{selected===s.id?<Check size={17}/>:'Use'}</button></div>)}</div>{filtered.length===0&&<p className="empty-state">No sounds found. Try a different search.</p>}{error&&<p role="alert">{error}</p>}<p className="fine mt-5">Original demo sounds. Previewing never selects or sends a sound.</p></>;
+}

@@ -1,0 +1,78 @@
+{
+  "surface": "isolated-donation-prototype",
+  "mode": "operate",
+  "defaultPalette": "lime",
+  "palettes": {
+    "lime": {
+      "name": "Obsidian & Lime",
+      "background": "#111310",
+      "surface": "#1D211C",
+      "accent": "#C5F467",
+      "foreground": "#F0F2E9",
+      "mutedSource": "#777F70"
+    },
+    "coral": {
+      "name": "Ink & Coral",
+      "background": "#161619",
+      "surface": "#242428",
+      "accent": "#FF705D",
+      "foreground": "#F5F0E8",
+      "mutedSource": "#909096"
+    },
+    "ice": {
+      "name": "Midnight & Ice",
+      "background": "#10151F",
+      "surface": "#1C2635",
+      "accent": "#9CD8F5",
+      "foreground": "#E8EDF4",
+      "mutedSource": "#7C8A9E"
+    },
+    "lavender": {
+      "name": "Charcoal & Lavender",
+      "background": "#18171C",
+      "surface": "#28252E",
+      "accent": "#C4AFF5",
+      "foreground": "#F2EEF7",
+      "mutedSource": "#948D9F"
+    },
+    "amber": {
+      "name": "Carbon & Amber",
+      "background": "#151515",
+      "surface": "#272522",
+      "accent": "#FFBF69",
+      "foreground": "#F5EDE2",
+      "mutedSource": "#938A7D"
+    }
+  },
+  "typography": {
+    "display": "Space Grotesk",
+    "body": "Inter Variable",
+    "source": "self-hosted Fontsource"
+  },
+  "radius": {
+    "defaultPx": 16,
+    "rangePx": [
+      0,
+      28
+    ]
+  },
+  "motion": {
+    "fullMs": 260,
+    "subtleMs": 120,
+    "offMs": 0,
+    "exitMs": 180,
+    "reducedMotion": "CSS animation and transition overrides"
+  },
+  "breakpointsPx": [
+    520,
+    780,
+    1100,
+    1600
+  ],
+  "layout": {
+    "desktop": "creator photograph + compact composer",
+    "mobile": "stacked creator stage + composer",
+    "overlay": "native dialog with explicit focus loop; mobile full-width bottom sheet"
+  },
+  "noGradients": true
+}
