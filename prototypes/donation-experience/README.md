@@ -1,8 +1,16 @@
 # HyperChat donation experience — isolated prototype
 
-An interactive, local-only Next.js / React / TypeScript / Tailwind prototype. This standalone app lives in `prototypes/donation-experience` on the `prototype/donation-experience` branch. It is not integrated with the Vite site, merged into main, or deployed.
+An interactive, local-only Next.js / React / TypeScript / Tailwind prototype. This standalone Next.js app lives in `prototypes/donation-experience`. The main Vite build includes its static export at `/donation-page-priview` without sharing the main site’s CSS, router, mascot or layout.
 
-## Run
+## Existing site routes
+
+- `/donation-page-priview` — viewer (requested spelling retained).
+- `/donation-page-priview/preview` — customization workbench.
+- Root `npm ci` installs the prototype through postinstall; root `npm run build` builds both apps and copies the static export to `dist`.
+- The export includes flat HTML aliases for Vercel clean URLs and no-trailing-slash requests.
+- Assets, fonts, sounds, iframe links and viewer links are prefixed at build time. Both routes are noindex.
+
+## Run independently
 
 ```sh
 cd prototypes/donation-experience
@@ -32,7 +40,7 @@ npm start
 
 Everything is local/mock. No live APIs, analytics, payment processing, production credentials, Supabase, real stream delivery, identity verification, or actual rewards. TTS is an eligibility toggle, not a live voice service. Currency prices are illustrative, not FX conversions. Uploads and voice blobs never leave the browser and are discarded on refresh. All assets/fonts are self-hosted. Developer changes are ephemeral and only applied inside the workbench iframe; opening the default viewer starts the default config.
 
-The Qwen reference was not present in the current message. Blue FlyZ's actual avatar/background/social URLs were not provided. The clearly disclosed creator concept assets are replaceable via the workbench; they do not depict or authenticate Blue FlyZ. See `ASSET_PROVENANCE.md`.
+A later supplied screenshot informed the creator-first composition and compact console, without copying its neon palette, particle field or decorative grid. Blue FlyZ's actual avatar/background/social URLs were not provided. The clearly disclosed creator concept assets are replaceable via the workbench; they do not depict or authenticate Blue FlyZ. See `ASSET_PROVENANCE.md`.
 
 ## Architecture
 
@@ -45,4 +53,4 @@ The Qwen reference was not present in the current message. Blue FlyZ's actual av
 - `lib/config.ts`: typed defaults, theme palettes, currencies, sounds and sanitized preview config.
 - `app/globals.css`: semantic tokens, component styles, responsive layouts, motion preferences.
 
-No backend integration is implied. Do not add credentials here. The branch disables Vercel Git deployments in the repository-level vercel.json. The prototype has no deployment or backend integration configuration.
+No backend integration is implied. Do not add credentials here. The repository-level Vercel project serves the static prototype alongside the existing site. No separate Next.js project is required. No backend integration is configured.

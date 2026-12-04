@@ -2,11 +2,11 @@
 
 Mode: Operate, with a creator-led editorial first impression.
 
-Desktop composition: a cinematic creator photograph and large “Make it a moment.” typography on the left; one compact composer on the right. The creator identity anchors the image. Mobile stacks a shorter creator stage over the composer. No nested card grid or animated backdrop.
+Desktop composition: a subdued full-page creator photograph, prominent creator name/avatar/tagline on the left and one compact interaction console on the right. Inspired by the supplied reference’s hierarchy, not its neon, gradients, particles or decorative grid. Mobile stacks a compact identity area over the console. All overlays and existing local interactions are retained.
 
 Default semantic tokens: background #111310, surface #1D211C, accent #C5F467, text #F0F2E9, muted source #777F70. Muted body text mixes the supplied muted source with foreground to keep small text readable. Accent-button ink is computed as black or white by relative luminance. Additional palette definitions are in lib/config.ts. Main surfaces are solid; opacity controls only affect local form surfaces, not gradient backdrops.
 
-Type: self-hosted Space Grotesk for display and headings, self-hosted Inter Variable for form and utility text. Large title at 56–96px, compact hierarchy with restrained corner radius (default16px, controls scaled proportionally).
+Type: self-hosted Space Grotesk for display and headings, self-hosted Inter Variable for form and utility text. Large creator name at 58–106px, compact hierarchy with restrained corner radius (default16px, controls scaled proportionally).
 
 Motion: one focused overlay transition (260ms desktop dialog / phone sheet); tactile control feedback. No ambient particles or perpetual background animation. Reduced motion overrides animation/transition duration; developer setting exposes off/subtle/full.
 

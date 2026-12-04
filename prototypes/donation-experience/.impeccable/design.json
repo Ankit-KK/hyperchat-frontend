@@ -70,8 +70,8 @@
     1600
   ],
   "layout": {
-    "desktop": "creator photograph + compact composer",
-    "mobile": "stacked creator stage + composer",
+    "desktop": "full-page subdued photograph; creator identity left, compact composer right",
+    "mobile": "compact creator identity above composer",
     "overlay": "native dialog with explicit focus loop; mobile full-width bottom sheet"
   },
   "noGradients": true

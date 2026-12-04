@@ -1,4 +1,5 @@
 'use client';
+import { viewerPath, studioPath } from '@/lib/paths';
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import { ArrowUpRight, ArrowRight, ChevronDown, Mic, MessageSquare, AudioLines, Image as ImageIcon, Gift, Check, ShieldCheck, Volume2, CircleHelp, LoaderCircle, CreditCard, AlertCircle, X, SlidersHorizontal, Radio, Headphones } from 'lucide-react';
 import { currencies, defaultConfig, palettes, readableInk, safeConfig, sounds, types, type Config, type Interaction } from '@/lib/config';
@@ -24,18 +25,17 @@ export default function Experience(){
  const selectedSound=sounds.find(s=>s.id===sound);
  const titles:Record<Exclude<Panel,null>,string>={voice:'Let them hear you.',sound:'Find the right sound.',media:'Picture the moment.',currency:'Choose your currency.',rewards:'Little moments. Extra perks.',payment:step==='method'?'Choose how to pay.':step==='review'?'One last look.':step==='processing'?'Making your moment…':step==='success'?'That’s a good moment.':step==='failed'?'Let’s try that again.':'No worries. Nothing sent.',about:'A little about this space.'};
  return <div className={`experience motion-${config.motion}`} style={style}>
-  <a href="#composer" className="skip-link">Skip to interaction form</a>
-  <header className="site-header"><a href="/" className="brand"><span className="brand-mark" aria-hidden="true">h<span>c</span></span>hyperchat<span className="brand-period">.</span><span className="sr-only"> prototype home</span></a><div className="header-end"><span className="demo-label">INTERACTIVE PROTOTYPE</span><button className="icon-button" aria-label="About this prototype" onClick={()=>setPanel('about')}><CircleHelp size={20}/></button></div></header>
+  <div className="ambient-image" aria-hidden="true"><img src={config.background} alt=""/></div><div className="creator-wordmark" aria-hidden="true">{config.name}</div><a href="#composer" className="skip-link">Skip to interaction form</a>
+  <header className="site-header"><a href={viewerPath} className="brand"><span className="brand-mark" aria-hidden="true">h<span>c</span></span>hyperchat<span className="brand-period">.</span><span className="sr-only"> prototype home</span></a><div className="header-end"><span className="demo-label">INTERACTIVE PROTOTYPE</span><button className="icon-button" aria-label="About this prototype" onClick={()=>setPanel('about')}><CircleHelp size={20}/></button></div></header>
   <main className="experience-grid">
    <section className="creator-stage" aria-label={`${config.name} creator profile`}>
-    <img className="creator-backdrop" src={config.background} alt=""/>
-    <div className="stage-top"><span className="stage-tag"><Radio size={14}/> THE CREATOR SPACE</span><span className="stage-edition">{config.name.toUpperCase()} / DEMO</span></div>
-    <div className="creator-heading"><h1>Make it<br/>{' '}a <em>moment.</em></h1><p>A message. Your voice. A perfectly timed sound.<br className="desktop-break"/> You bring the spark.</p></div>
-    <div className="creator-identity"><img src={config.avatar} className="avatar" alt={`${config.name} demo avatar`}/><div><div className="creator-name">{config.name}<span className="identity-mark" role="img" aria-label="Demo creator"><Check size={12}/></span></div><p>{config.tagline}</p></div><button className="creator-more icon-button" aria-label={`About ${config.name}`} onClick={()=>setPanel('about')}><ArrowUpRight size={22}/></button></div>
-    <div className="stage-bottom"><span><Headphones size={14}/> For the moments between the game.</span><span>01 / LIVE CULTURE</span></div>
+    <div className="creator-badge"><img src={config.avatar} className="avatar" alt={`${config.name} demo avatar`}/><span><Radio size={13}/> CREATOR DEMO</span></div>
+    <div className="creator-heading"><h1>{config.name.includes(' ')&&<>{config.name.split(' ').slice(0,-1).join(' ')}{' '}<br/></>}<em>{config.name.split(' ').at(-1)}</em></h1><h2>{config.tagline}</h2><p>Be the voice behind their next reaction.<br/>A message, a sound, a moment only you could bring.</p></div>
+    <div className="creator-note"><span className="note-line"/><p>Great streams are a two-way conversation.<br/><strong>This is your side of it.</strong></p></div>
+    <button className="text-button creator-about" onClick={()=>setPanel('about')}>Meet the experience <ArrowUpRight size={16}/></button>
    </section>
    <section className="composer" id="composer" aria-labelledby="composer-heading">
-    <div className="composer-heading"><div><h2 id="composer-heading">You’re part of the stream.</h2><p>Send something worth reacting to.</p></div><button className="reward-button" aria-label="View viewer rewards" onClick={()=>setPanel('rewards')}><Gift size={19}/>{rewardCount>0&&<span>{rewardCount}</span>}</button></div>
+    <div className="composer-heading"><div><h2 id="composer-heading">Send a little energy.</h2><p>Choose how you show up.</p></div><button className="reward-button" aria-label="View viewer rewards" onClick={()=>setPanel('rewards')}><Gift size={19}/>{rewardCount>0&&<span>{rewardCount}</span>}</button></div>
     <form onSubmit={checkout} noValidate>
      <div className="type-tabs" aria-label="Interaction type">{config.enabled.map(t=>{const Icon=icons[t];return <button type="button" key={t} aria-pressed={type===t} onClick={()=>choose(t)}><Icon size={18}/><span>{t}</span></button>;})}</div>
      <div className="amount-label"><label htmlFor="amount">Your amount</label><button className="currency-button" type="button" onClick={()=>setPanel('currency')}>{currency.code}<ChevronDown size={14}/></button></div>
@@ -49,7 +49,7 @@ export default function Experience(){
     </form>
    </section>
   </main>
-  <footer className="page-footer"><p>Made for creators. <span>Powered by HyperChat.</span></p><div><button onClick={()=>setPanel('about')}>How it works <ArrowUpRight size={13}/></button>{!embedded&&<a href="/preview"><SlidersHorizontal size={13}/> Developer preview</a>}</div></footer><span className="sr-only" role="status">{status}</span>
+  <footer className="page-footer"><p>Made for creators. <span>Powered by HyperChat.</span></p><div><button onClick={()=>setPanel('about')}>How it works <ArrowUpRight size={13}/></button>{!embedded&&<a href={studioPath}><SlidersHorizontal size={13}/> Developer preview</a>}</div></footer><span className="sr-only" role="status">{status}</span>
   {panel&&<Overlay title={titles[panel]} description={panel==='sound'?'A well-timed sound says it all.':panel==='currency'?'Amounts and minimums are demo values, not live exchange rates.':undefined} onClose={close} onBack={panel==='payment'&&step==='review'?()=>setStep('method'):undefined}>
    {panel==='voice'&&<VoiceRecorder voice={voice} setVoice={setVoice} done={close}/>}
    {panel==='sound'&&<SoundPicker selected={sound} select={id=>{setSound(id);setType('HyperSound');close();}}/>}
