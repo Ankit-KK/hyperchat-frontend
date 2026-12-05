@@ -23,3 +23,6 @@ export function safeConfig(raw: Partial<Config>): Config {
   const enabled = Array.isArray(raw.enabled) ? types.filter(t=>raw.enabled!.includes(t)) : types;
   return { ...defaultConfig, palette:p, name:typeof raw.name==='string'?raw.name.slice(0,40):defaultConfig.name, tagline:typeof raw.tagline==='string'?raw.tagline.slice(0,100):defaultConfig.tagline, background:typeof raw.background==='string' && (raw.background.startsWith(assetPath('/assets/'))||raw.background.startsWith('data:image/'))?raw.background:defaultConfig.background, avatar:typeof raw.avatar==='string' && (raw.avatar.startsWith(assetPath('/assets/'))||raw.avatar.startsWith('data:image/'))?raw.avatar:defaultConfig.avatar, opacity:Math.max(85, Math.min(100, Number(raw.opacity)||100)), radius:Math.max(0,Math.min(28,Number(raw.radius)||0)), accent:/^#[0-9a-f]{6}$/i.test(raw.accent||'')?raw.accent!:'', enabled:enabled.length?enabled:['Text'], minimum:Math.max(1,Math.min(10000,Number(raw.minimum)||50)), motion:['full','subtle','none'].includes(raw.motion||'')?raw.motion!:'full', outcome:['success','failed','cancelled'].includes(raw.outcome||'')?raw.outcome!:'success' };
 }
+
+export const configStorageKey = 'hyperchat:donation-preview:v1';
+export function readConfig(value:unknown):Config { return safeConfig(value && typeof value==='object' ? value as Partial<Config> : {}); }

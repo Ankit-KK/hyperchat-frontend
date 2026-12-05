@@ -1,4 +1,6 @@
 'use client';
+import { useBrowserSettings } from '@/lib/use-browser-settings';
+import { configStorageKey, readConfig } from '@/lib/config';
 import { viewerPath, studioPath } from '@/lib/paths';
 import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import { ArrowUpRight, ArrowRight, ChevronDown, Mic, MessageSquare, AudioLines, Image as ImageIcon, Gift, Check, ShieldCheck, Volume2, CircleHelp, LoaderCircle, CreditCard, AlertCircle, X, SlidersHorizontal, Radio, Headphones } from 'lucide-react';
@@ -11,7 +13,7 @@ type Panel = 'voice'|'sound'|'media'|'currency'|'rewards'|'payment'|'about'|null
 type PaymentStep = 'method'|'review'|'processing'|'success'|'failed'|'cancelled';
 const icons={Text:MessageSquare,Voice:Mic,HyperSound:AudioLines,Media:ImageIcon};
 export default function Experience(){
- const [config,setConfig]=useState<Config>(defaultConfig);const [embedded,setEmbedded]=useState(false);const [type,setType]=useState<Interaction>('Text');const [currency,setCurrency]=useState(currencies[0]);const [amount,setAmount]=useState('100');const [name,setName]=useState('');const [message,setMessage]=useState('');const [tts,setTts]=useState(true);const [voice,setVoiceState]=useState<Voice|null>(null);const [media,setMediaState]=useState<Media|null>(null);const [sound,setSound]=useState<string|null>(null);const [panel,setPanel]=useState<Panel>(null);const [error,setError]=useState('');const [step,setStep]=useState<PaymentStep>('method');const [method,setMethod]=useState('Razorpay');const [rewardCount,setRewardCount]=useState(0);const [status,setStatus]=useState('');
+ const {settings:config,setSettings:setConfig,storageNotice}=useBrowserSettings(configStorageKey,defaultConfig,readConfig);const [embedded,setEmbedded]=useState(false);const [type,setType]=useState<Interaction>('Text');const [currency,setCurrency]=useState(currencies[0]);const [amount,setAmount]=useState('100');const [name,setName]=useState('');const [message,setMessage]=useState('');const [tts,setTts]=useState(true);const [voice,setVoiceState]=useState<Voice|null>(null);const [media,setMediaState]=useState<Media|null>(null);const [sound,setSound]=useState<string|null>(null);const [panel,setPanel]=useState<Panel>(null);const [error,setError]=useState('');const [step,setStep]=useState<PaymentStep>('method');const [method,setMethod]=useState('Razorpay');const [rewardCount,setRewardCount]=useState(0);const [status,setStatus]=useState('');
  const paymentTimer=useRef<ReturnType<typeof setTimeout>|null>(null);const voiceRef=useRef<Voice|null>(null);const mediaRef=useRef<Media|null>(null);const paymentButton=useRef<HTMLButtonElement>(null);
  const theme=palettes[config.palette];const accent=config.accent||theme.accent;const min=Math.max(currency.code==='INR'?1:.01,Math.round(currency.base*(config.minimum/50)*100)/100);const value=Number(amount);const limit=Math.min(500,100+Math.max(0,Math.floor((Number.isFinite(value)?value:0)/min)-1)*50);const eligible=value>=min*2;const money=(n:number)=>`${currency.symbol}${n.toLocaleString('en',{maximumFractionDigits:2})}`;
  const setVoice=(next:Voice|null)=>{if(voiceRef.current?.url.startsWith('blob:'))URL.revokeObjectURL(voiceRef.current.url);voiceRef.current=next;setVoiceState(next);};const setMedia=(next:Media|null)=>{if(mediaRef.current?.url.startsWith('blob:'))URL.revokeObjectURL(mediaRef.current.url);mediaRef.current=next;setMediaState(next);};
@@ -49,7 +51,7 @@ export default function Experience(){
     </form>
    </section>
   </main>
-  <footer className="page-footer"><p>Made for creators. <span>Powered by HyperChat.</span></p><div><button onClick={()=>setPanel('about')}>How it works <ArrowUpRight size={13}/></button>{!embedded&&<a href={studioPath}><SlidersHorizontal size={13}/> Developer preview</a>}</div></footer><span className="sr-only" role="status">{status}</span>
+  <footer className="page-footer"><p>Made for creators. <span>Powered by HyperChat.</span></p><div><button onClick={()=>setPanel('about')}>How it works <ArrowUpRight size={13}/></button>{!embedded&&<a href={studioPath}><SlidersHorizontal size={13}/> Developer preview</a>}</div></footer><span className="sr-only" role="status">{status}</span>{storageNotice&&<p className="fine" role="status">{storageNotice}</p>}
   {panel&&<Overlay title={titles[panel]} description={panel==='sound'?'A well-timed sound says it all.':panel==='currency'?'Amounts and minimums are demo values, not live exchange rates.':undefined} onClose={close} onBack={panel==='payment'&&step==='review'?()=>setStep('method'):undefined}>
    {panel==='voice'&&<VoiceRecorder voice={voice} setVoice={setVoice} done={close}/>}
    {panel==='sound'&&<SoundPicker selected={sound} select={id=>{setSound(id);setType('HyperSound');close();}}/>}

@@ -1,3 +1,7 @@
+# Demo authoring
+
+See [AI_PAGE_GUIDE.md](../../AI_PAGE_GUIDE.md) for paste-ready page structure, customization instructions, browser saving and deployment. Open `/donation-page-priview/demos` for the workshop.
+
 # HyperChat donation experience — isolated prototype
 
 An interactive, local-only Next.js / React / TypeScript / Tailwind prototype. This standalone Next.js app lives in `prototypes/donation-experience`. The main Vite build includes its static export at `/donation-page-priview` without sharing the main site’s CSS, router, mascot or layout.
@@ -38,7 +42,7 @@ npm start
 
 ## Boundaries
 
-Everything is local/mock. No live APIs, analytics, payment processing, production credentials, Supabase, real stream delivery, identity verification, or actual rewards. TTS is an eligibility toggle, not a live voice service. Currency prices are illustrative, not FX conversions. Uploads and voice blobs never leave the browser and are discarded on refresh. All assets/fonts are self-hosted. Developer changes are ephemeral and only applied inside the workbench iframe; opening the default viewer starts the default config.
+Everything is local/mock. No live APIs, analytics, payment processing, production credentials, Supabase, real stream delivery, identity verification, or actual rewards. TTS is an eligibility toggle, not a live voice service. Currency prices are illustrative, not FX conversions. Uploads and voice blobs never leave the browser and are discarded on refresh. All assets/fonts are self-hosted. Visual settings save in browser storage and apply to the viewer on the same origin. Other visitors retain their own settings; defaults for everyone are defined in code.
 
 A later supplied screenshot informed the creator-first composition and compact console, without copying its neon palette, particle field or decorative grid. Blue FlyZ's actual avatar/background/social URLs were not provided. The clearly disclosed creator concept assets are replaceable via the workbench; they do not depict or authenticate Blue FlyZ. See `ASSET_PROVENANCE.md`.
 
