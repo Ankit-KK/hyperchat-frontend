@@ -1,12 +1,13 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
-import { ArrowUpRight, AudioLines, Check, MessageSquare } from 'lucide-react';
+import { useRef, useState, type FormEvent } from 'react';
+import { ArrowUpRight, AudioLines, Check, MessageSquare, MonitorPlay } from 'lucide-react';
 import Overlay from '@/components/Overlay';
 import { sounds } from '@/lib/config';
 import { assetPath } from '@/lib/paths';
 import type { DemoProps } from '../types';
 import { defaults } from './config';
+import StreamPreview, { StreamFrame, type StreamCue } from './StreamPreview';
 import './styles.css';
 
 const currency = new Intl.NumberFormat('en-IN', {
@@ -20,9 +21,18 @@ export default function CreatorEdition({ settings }: DemoProps) {
   const [mode, setMode] = useState<'text' | 'sound'>('text');
   const [message, setMessage] = useState('');
   const [soundId, setSoundId] = useState(sounds[0].id);
+  const [previewOpen, setPreviewOpen] = useState(false);
+  const draftAudio = useRef<HTMLAudioElement>(null);
   const [checkout, setCheckout] = useState<'review' | 'complete' | null>(null);
   const amount = amountDraft ?? minimum;
   const sound = sounds.find(item => item.id === soundId) ?? sounds[0];
+
+  const cue: StreamCue = {
+    kind: mode,
+    content: mode === 'sound' ? sound.title : message.trim() || 'That last round was unreal!',
+    amount: currency.format(Number.isFinite(amount) && amount > 0 ? amount : minimum),
+    soundFile: mode === 'sound' ? sound.file : undefined,
+  };
 
   function review(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -32,6 +42,7 @@ export default function CreatorEdition({ settings }: DemoProps) {
       field.reportValidity();
       return;
     }
+    draftAudio.current?.pause();
     setCheckout('review');
   }
 
@@ -45,6 +56,17 @@ export default function CreatorEdition({ settings }: DemoProps) {
             <h1 id="ce-creator">{creator}</h1>
             <p>{settings.tagline}</p>
           </div>
+          <div className="ce-profile-frame" aria-hidden="true">
+            <StreamFrame cue={cue} />
+          </div>
+          <button type="button" className="ce-preview-trigger" aria-label="Preview on stream"
+            onClick={() => {
+              draftAudio.current?.pause();
+              setPreviewOpen(true);
+            }}>
+            <MonitorPlay size={19} aria-hidden="true" />
+            <span>Preview</span>
+          </button>
         </section>
 
         <section className="ce-compose" aria-labelledby="ce-title">
@@ -76,7 +98,7 @@ export default function CreatorEdition({ settings }: DemoProps) {
                 <select id="ce-sound" value={soundId} onChange={event => setSoundId(event.target.value)}>
                   {sounds.map(item => <option key={item.id} value={item.id}>{item.title}</option>)}
                 </select>
-                <audio key={sound.id} src={sound.file} controls preload="none" aria-label={'Preview ' + sound.title} />
+                <audio ref={draftAudio} key={sound.id} src={sound.file} controls preload="none" aria-label={'Preview ' + sound.title} />
               </div>
             )}
 
@@ -105,6 +127,15 @@ export default function CreatorEdition({ settings }: DemoProps) {
           </form>
         </section>
       </div>
+      {previewOpen && (
+        <Overlay title="On-stream preview"
+          description={mode === 'text' && !message.trim()
+            ? 'Try a sample message. Your draft stays as it is.'
+            : 'See how this interaction would appear on a stream.'}
+          onClose={() => setPreviewOpen(false)}>
+          <StreamPreview cue={cue} />
+        </Overlay>
+      )}
       {checkout && (
         <Overlay title={checkout === 'review' ? 'Review interaction' : 'Demo complete'}
           onClose={() => setCheckout(null)}>

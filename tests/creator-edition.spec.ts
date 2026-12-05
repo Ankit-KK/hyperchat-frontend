@@ -37,3 +37,26 @@ test('mobile viewer fits both interaction modes on one screen', async ({ page },
   await checkout.getByRole('button', { name: 'Back to the page' }).click();
   await expect(page.getByLabel('Your message')).toHaveValue('Great stream!');
 });
+
+test('stream preview replays the current draft without changing it', async ({ page }) => {
+  await page.goto(route);
+  const message = page.getByLabel('Your message');
+  await message.fill('That was a clean clutch.');
+  await page.getByRole('button', { name: '₹100', exact: true }).click();
+  await page.getByRole('button', { name: 'Preview on stream' }).click();
+  const dialog = page.getByRole('dialog', { name: 'On-stream preview' });
+  await expect(dialog.getByText('That was a clean clutch.', { exact: true })).toBeVisible();
+  await expect(dialog.getByText('₹100', { exact: true })).toBeVisible();
+  await dialog.getByRole('button', { name: 'Play alert', exact: true }).click();
+  await expect(dialog.getByRole('button', { name: 'Replay alert' })).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toHaveCount(0);
+  await expect(message).toHaveValue('That was a clean clutch.');
+
+  await page.getByRole('button', { name: 'HyperSound', exact: true }).click();
+  await page.getByLabel('Choose a sound').selectOption('gg');
+  await page.getByRole('button', { name: 'Preview on stream' }).click();
+  await expect(dialog.getByText('GG, well played', { exact: true })).toBeVisible();
+  await dialog.getByRole('button', { name: 'Play alert', exact: true }).click();
+  await expect.poll(() => dialog.locator('audio').evaluate(audio => audio.currentTime)).toBeGreaterThan(0);
+});
