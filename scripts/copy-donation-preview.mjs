@@ -7,7 +7,7 @@ await cp(source, new URL('../dist/donation-page-priview/', import.meta.url), { r
 await copyFile(new URL('index.html', source), new URL('../dist/donation-page-priview.html', import.meta.url));
 async function aliases(relative='') {
  for(const entry of await readdir(new URL(relative,source),{withFileTypes:true})) {
-  if(entry.isDirectory()&&!['_next','assets'].includes(entry.name))await aliases(`${relative}${entry.name}/`);
+  if(entry.isDirectory()&&!(relative===''&&['_next','assets'].includes(entry.name)))await aliases(`${relative}${entry.name}/`);
   if(entry.isFile()&&entry.name==='index.html'&&relative)await copyFile(new URL(`${relative}index.html`,source),new URL(`../dist/donation-page-priview/${relative.slice(0,-1)}.html`,import.meta.url));
  }
 }
