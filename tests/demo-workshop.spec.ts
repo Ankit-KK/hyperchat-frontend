@@ -1,7 +1,16 @@
 import { test, expect } from '@playwright/test';
 const root='/donation-page-priview';
+
+test('workshop opens the single design under review', async ({ page }) => {
+  await page.goto(`${root}/demos`);
+  await expect(page.getByRole('heading', { name: 'Creator Edition' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Customize', exact: true }))
+    .toHaveAttribute('href', `${root}/demos/creator-edition/preview/`);
+  await expect(page.locator('main a')).toHaveCount(2);
+  await page.getByRole('link', { name: 'Open design' }).click();
+  await expect(page.getByRole('heading', { name: 'Send an interaction' })).toBeVisible();
+});
 test('registered demo and customizer load directly, retain settings and reset',async({page},info)=>{
- await page.goto(`${root}/demos`);await expect(page.getByRole('heading',{name:'Your page workshop.'})).toBeVisible();
  await page.goto(`${root}/demos/starter/preview`);
  const viewer=page.frameLocator('iframe');await expect(viewer.getByRole('heading',{name:'Make room for your next idea.'})).toBeVisible();
  await page.getByLabel('Headline',{exact:true}).fill('My saved experiment');await expect(viewer.getByRole('heading',{name:'My saved experiment'})).toBeVisible();
