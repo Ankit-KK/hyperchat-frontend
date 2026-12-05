@@ -80,11 +80,13 @@ export default function CreatorEdition({ settings }: DemoProps) {
               </div>
             )}
 
-            <label htmlFor="ce-amount">Amount (INR)</label>
-            <input id="ce-amount" type="number" value={Number.isFinite(amount) ? amount : ''}
-              min={minimum} max={50000} step={1} required inputMode="numeric"
-              onChange={event => setAmountDraft(event.currentTarget.valueAsNumber)}
-              aria-describedby="ce-minimum" />
+            <div className="ce-amount-control">
+              <label htmlFor="ce-amount">Amount <span>INR</span></label>
+              <input id="ce-amount" type="number" value={Number.isFinite(amount) ? amount : ''}
+                min={minimum} max={50000} step={1} required inputMode="numeric"
+                onChange={event => setAmountDraft(event.currentTarget.valueAsNumber)}
+                aria-describedby="ce-minimum" />
+            </div>
             <div className="ce-presets" role="group" aria-label="Suggested amounts">
               {[1, 2, 5].map(multiplier => {
                 const preset = minimum * multiplier;
@@ -93,7 +95,13 @@ export default function CreatorEdition({ settings }: DemoProps) {
               })}
             </div>
             <p id="ce-minimum">Minimum {currency.format(minimum)}. Checkout is simulated.</p>
-            <button className="ce-action" type="submit">Review interaction <ArrowUpRight size={19} aria-hidden="true" /></button>
+            <button className="ce-action" type="submit">
+              Review interaction
+              <span className="ce-action-total">
+                {Number.isFinite(amount) && amount > 0 && currency.format(amount)}
+                <ArrowUpRight size={19} aria-hidden="true" />
+              </span>
+            </button>
           </form>
         </section>
       </div>
