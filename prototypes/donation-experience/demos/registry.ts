@@ -2,8 +2,6 @@ import type { DemoDefinition } from './types';
 import StarterPage from './starter/Page';
 import StarterControls from './starter/Controls';
 import { defaults, validate } from './starter/config';
-/** Add each new folder here. Slugs must be lowercase words separated by hyphens. */
-// New dependencies: none. New asset files: none (all artwork is CSS/SVG generated).
 import SkyGardenPage from './sky-garden/Page';
 import SkyGardenControls from './sky-garden/Controls';
 import { defaults as skyDefaults, validate as validateSky } from './sky-garden/config';
@@ -11,24 +9,9 @@ import NightArenaPage from './night-arena/Page';
 import NightArenaControls from './night-arena/Controls';
 import { defaults as arenaDefaults, validate as validateArena } from './night-arena/config';
 
-// Add these entries INSIDE the existing `demos` object; keep the starter entry untouched.
-'sky-garden': {
-  title: 'Sky Garden',
-  version: 1,
-  defaults: skyDefaults,
-  validate: validateSky,
-  Page: SkyGardenPage,
-  Controls: SkyGardenControls,
-},
-'night-arena': {
-  title: 'Night Arena',
-  version: 1,
-  defaults: arenaDefaults,
-  validate: validateArena,
-  Page: NightArenaPage,
-  Controls: NightArenaControls,
-},
-    
-export const demos:Record<string,DemoDefinition> = {
-  starter:{title:'Editable page starter',version:1,defaults,validate,Page:StarterPage,Controls:StarterControls},
+/** Add each new folder here. Slugs must be lowercase words separated by hyphens. */
+export const demos: Record<string, DemoDefinition> = {
+  starter: { title: 'Editable page starter', version: 1, defaults, validate, Page: StarterPage, Controls: StarterControls },
+  'sky-garden': { title: 'Sky Garden', version: 1, defaults: skyDefaults, validate: validateSky, Page: SkyGardenPage, Controls: SkyGardenControls },
+  'night-arena': { title: 'Night Arena', version: 1, defaults: arenaDefaults, validate: validateArena, Page: NightArenaPage, Controls: NightArenaControls },
 };
