@@ -1,3 +1,5 @@
+'use client';
+
 import React, { useMemo } from 'react';
 import { Heart, MessageCircle, Mic, Volume2, ImagePlus, Check, Sparkles, X, Upload, Zap } from 'lucide-react';
 import { validate } from './config';
